@@ -19,8 +19,16 @@ for i in range(len(levo)):
     suma += abs(levo[i] - desno[i])
 print(suma)
 
+suma1=0
+proizvod = 0
+for i in range(len(levo)):
+    for j in range(len(desno)):
+        if levo[i] == desno[j]:
+            suma1+=1
+    proizvod += (levo[i]*suma1)
+    suma1 = 0
 
-
+print(proizvod)
 
 
 
