@@ -46,8 +46,6 @@ for row in matrica:
             if is_safe(linija):
                 sumaT2 +=1
                 break
-            else:
-                linija.append(i)
 
     linija.clear()
 
