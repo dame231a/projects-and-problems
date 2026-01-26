@@ -1,5 +1,3 @@
-import os
-os.getcwd()
 
 def solve_part1(lines):
     total_sum = 0
