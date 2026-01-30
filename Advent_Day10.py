@@ -26,20 +26,20 @@ for r in range(rows):
             total+=len(found)
 print(total)
 
-"""
-d = 0
-z = 1 # za sledniot clen
+def dfs1(r,c):
+    if trail[r][c] == 9:
+        return 1
+    total=0
+    for rr,cc in dirs:
+        nr,nc = r + rr, c + cc
+        if 0 <= nr < rows and 0 <= nc < cols:
+            if trail[nr][nc] == trail[r][c] + 1:
+                total+=dfs1(nr,nc)
+    return total
+
+answer = 0
 for r in range(rows):
     for c in range(cols):
-        if trail[r][c] == 1:
-            row,col = r,c
-            counter.append(trail[r][c])
-            dr, dc = dirs[d]  # vektor za dvizenje
-            nr, nc = row + dr, col + dc  # expected dvizenje
-            while z < 8:
-                if trail[nr][nc] == trail[r][c] + z:
-                    d = (d+1) % 4
-                    z+=1
-                else:
-                    continue
-            """
+        if trail[r][c] == 0:
+            answer += dfs1(r,c)
+print(answer)
